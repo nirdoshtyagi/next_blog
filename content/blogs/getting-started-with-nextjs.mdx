@@ -1,0 +1,99 @@
+---
+title: Getting Started with Next.js App Router
+description: A comprehensive guide to building modern web applications with Next.js 15 App Router, TypeScript, and Tailwind CSS.
+date: 2024-01-15
+author: GitDocs Team
+tags:
+  - next.js
+  - react
+  - typescript
+  - tutorial
+image: https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80
+draft: false
+canonical:
+slug: getting-started-with-nextjs
+category: Tutorials
+---
+
+## Introduction
+
+Next.js 15 introduces the App Router — a powerful new paradigm for building React applications. In this guide, we'll explore the key concepts and patterns that make it powerful.
+
+## What is the App Router?
+
+The App Router uses React Server Components by default, enabling you to:
+
+- Fetch data directly in components
+- Reduce client-side JavaScript
+- Improve initial page load performance
+- Colocate your UI with your data
+
+## Project Structure
+
+```
+app/
+├── layout.tsx      # Root layout (shared across all pages)
+├── page.tsx        # Home page
+├── blog/
+│   ├── page.tsx    # Blog listing
+│   └── [slug]/
+│       └── page.tsx # Dynamic blog posts
+└── api/
+    └── route.ts    # API routes
+```
+
+## Server Components vs Client Components
+
+By default, all components in the `app/` directory are **Server Components**. To opt into client-side rendering, add the `"use client"` directive:
+
+```tsx
+"use client";
+
+import { useState } from "react";
+
+export function Counter() {
+  const [count, setCount] = useState(0);
+  return (
+    <button onClick={() => setCount(c => c + 1)}>
+      Count: {count}
+    </button>
+  );
+}
+```
+
+<Alert type="info">
+Server Components can't use React hooks or browser APIs. Client Components can — but they'll be hydrated on the client.
+</Alert>
+
+## Data Fetching
+
+Fetch data directly in Server Components:
+
+```tsx
+async function BlogPage() {
+  const posts = await fetchPosts(); // Direct DB call or API
+  
+  return (
+    <div>
+      {posts.map(post => (
+        <PostCard key={post.id} post={post} />
+      ))}
+    </div>
+  );
+}
+```
+
+## Static Generation
+
+Use `generateStaticParams` to pre-render dynamic routes:
+
+```tsx
+export async function generateStaticParams() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
+```
+
+## Conclusion
+
+The App Router represents a significant step forward in React development. By embracing Server Components, you can build faster, more SEO-friendly applications with less client-side JavaScript.

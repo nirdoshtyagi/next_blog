@@ -1,0 +1,100 @@
+---
+title: Building a Documentation Platform with MDX
+description: How to combine MDX, Next.js App Router, and a Git-based workflow to create a world-class documentation site.
+date: 2024-03-05
+author: GitDocs Team
+tags:
+  - mdx
+  - documentation
+  - git
+  - workflow
+image: https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&q=80
+draft: false
+canonical:
+slug: mdx-documentation-platform
+category: Documentation
+---
+
+## What is MDX?
+
+MDX lets you write JSX inside your Markdown. This means you can import and use React components directly in your documentation.
+
+```mdx
+import { Alert } from "@/components/ui/Alert";
+
+# My Documentation Page
+
+<Alert type="info">
+  This is a custom React component inside Markdown!
+</Alert>
+
+Regular markdown content continues here...
+```
+
+## Why MDX for Documentation?
+
+1. **Component Reuse** — Use your design system components in docs
+2. **Interactive Examples** — Embed live demos directly
+3. **Type Safety** — TypeScript works in MDX files
+4. **Git Workflow** — Docs live alongside code
+
+## Setting Up MDX in Next.js
+
+Install the required packages:
+
+```bash
+npm install next-mdx-remote gray-matter remark-gfm rehype-slug rehype-highlight
+```
+
+Configure `next.config.ts`:
+
+```ts
+import createMDX from "@next/mdx";
+
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: [remarkGfm],
+    rehypePlugins: [rehypeSlug, rehypeHighlight],
+  },
+});
+
+export default withMDX(config);
+```
+
+## Git-Based Content Architecture
+
+Store content in your repository:
+
+```
+content/
+├── blogs/          # Blog posts as .mdx files
+├── docs/           # Documentation pages
+└── changelog/      # Release notes
+```
+
+This approach provides:
+
+- Version control for all content
+- PR-based review workflows
+- Branch-based previews
+- Full content history
+
+## Frontmatter Conventions
+
+Every MDX file should include frontmatter:
+
+```yaml
+---
+title: Page Title
+description: SEO description
+date: 2024-01-01
+author: Author Name
+tags: [tag1, tag2]
+category: Category
+draft: false
+---
+```
+
+<Alert type="warning">
+Always validate frontmatter in your content pipeline to avoid broken pages from missing required fields.
+</Alert>

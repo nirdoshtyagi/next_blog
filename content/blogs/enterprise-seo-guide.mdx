@@ -1,0 +1,113 @@
+---
+title: Enterprise SEO for Next.js Applications
+description: Learn how to implement enterprise-grade SEO with JSON-LD schema, Open Graph, sitemaps, and canonical URLs in Next.js App Router.
+date: 2024-02-10
+author: GitDocs Team
+tags:
+  - seo
+  - next.js
+  - performance
+  - marketing
+image: https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=1200&q=80
+draft: false
+canonical:
+slug: enterprise-seo-guide
+category: SEO
+---
+
+## Why SEO Matters for Documentation
+
+Great documentation that nobody finds is wasted effort. Enterprise SEO ensures your content ranks well and drives organic traffic.
+
+## The Metadata API
+
+Next.js App Router provides a powerful `Metadata` API:
+
+```tsx
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Article Title | Site Name",
+  description: "Article description for search engines",
+  openGraph: {
+    title: "Article Title",
+    description: "Article description",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+    type: "article",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Article Title",
+  },
+};
+```
+
+## JSON-LD Schema Markup
+
+Structured data helps search engines understand your content:
+
+```tsx
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Article Title",
+  author: {
+    "@type": "Person",
+    name: "Author Name",
+  },
+  datePublished: "2024-01-01",
+};
+
+export default function Layout() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+    </>
+  );
+}
+```
+
+## Sitemap Generation
+
+Generate dynamic sitemaps in Next.js:
+
+```tsx
+// app/sitemap.ts
+import type { MetadataRoute } from "next";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    { url: "https://example.com", priority: 1 },
+    { url: "https://example.com/blog", priority: 0.9 },
+  ];
+}
+```
+
+## Core Web Vitals
+
+Optimize for Google's ranking signals:
+
+| Metric | Good | Needs Improvement |
+|--------|------|-------------------|
+| LCP | ≤ 2.5s | 2.5s – 4.0s |
+| INP | ≤ 200ms | 200ms – 500ms |
+| CLS | ≤ 0.1 | 0.1 – 0.25 |
+
+<Alert type="success">
+Next.js App Router with Server Components inherently helps with LCP by reducing JavaScript bundle size.
+</Alert>
+
+## Canonical URLs
+
+Prevent duplicate content issues:
+
+```tsx
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://example.com/blog/post-slug",
+  },
+};
+```
